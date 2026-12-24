@@ -1,0 +1,2127 @@
+{
+ "esperienza": {
+  "formato": "simulator",
+  "titolo": "The first week in GX: orders right first time",
+  "perche": "All the work is done in GX: it is best learned on a copy of the system, going wrong exactly where new people go wrong, with the consequence explained straight away.",
+  "durata_minuti": 20
+ },
+ "pezzi_di_sapere": [
+  {
+   "id": "S01",
+   "nome": "Available counts, not stock on hand",
+   "testo": "To tell the customer whether we have an item, only the Available number counts (on hand minus reserved), not the stock on hand.",
+   "fonte": "gx-notes.md, “Items” and “What GX lets you get wrong” no. 1",
+   "citazione": "It is the only number that counts when you tell the customer whether we have it."
+  },
+  {
+   "id": "S02",
+   "nome": "If there is not enough, the customer decides",
+   "testo": "If the quantity is higher than the available one, GX asks for partial delivery or wait for arrival; you choose by asking the customer.",
+   "fonte": "gx-notes.md, “What GX does on its own”; tasks.md no. 3",
+   "citazione": "You choose by asking the customer, not at random."
+  },
+  {
+   "id": "S03",
+   "nome": "Blocked customer: draft only",
+   "testo": "Blocked customer: the order can only be saved as a draft, Paola is told, and the block is not discussed with the customer.",
+   "fonte": "gx-notes.md; people.md (Paola Zanon)",
+   "citazione": "If the customer is Blocked, GX does not let you confirm the order: you can only save it as a draft."
+  },
+  {
+   "id": "S04",
+   "nome": "Over the limit, Paola approves",
+   "testo": "If the balance owed plus the order goes over the credit limit, the order is confirmed but goes To be approved: Paola approves it (Marco when she is on holiday).",
+   "fonte": "gx-notes.md; people.md",
+   "citazione": "The order can be confirmed, but it goes to To be approved and only leaves once Paola approves it."
+  },
+  {
+   "id": "S05",
+   "nome": "An order is never split",
+   "testo": "Splitting an order to stay under the credit limit is forbidden: it is confirmed whole and goes for approval.",
+   "fonte": "gx-notes.md no. 3; tasks.md no. 5",
+   "citazione": "two orders of €600 go through where one of €1,200 would go for approval. It is forbidden."
+  },
+  {
+   "id": "S06",
+   "nome": "Urgent by 11 leaves today",
+   "testo": "Urgent and confirmed by 11:00 leaves today; after that, the next working day. For exceptions, ask Stefano before promising.",
+   "fonte": "company.md; gx-notes.md; people.md (Stefano Moro)",
+   "citazione": "urgent and confirmed by 11:00, delivery today; after 11:00 or not urgent, the next working day."
+  },
+  {
+   "id": "S07",
+   "nome": "Urgent is a box to tick, not a note",
+   "testo": "The warehouse only looks at the Urgent box: written in the notes, it does not count.",
+   "fonte": "gx-notes.md no. 2",
+   "citazione": "The warehouse only looks at the Urgent box."
+  },
+  {
+   "id": "S08",
+   "nome": "Installers need the site",
+   "testo": "For Installer customers the site reference is mandatory and must not be made up: ask the customer.",
+   "fonte": "gx-notes.md; tasks.md no. 2",
+   "citazione": "For customers of type Installer the Site reference is mandatory: without it, GX does not confirm."
+  },
+  {
+   "id": "S09",
+   "nome": "Discount above 5%: it takes Marco",
+   "testo": "Line discount up to 5% is free; above that it needs Marco's ok, with his name on the line; above 15% GX does not accept it.",
+   "fonte": "gx-notes.md; people.md (Marco Bellin); tasks.md no. 6",
+   "citazione": "above 5% GX shows a warning and asks for the name of the person who authorised it (it must be Marco); above 15% it does not accept it at all."
+  },
+  {
+   "id": "S10",
+   "nome": "The discount goes on the line",
+   "testo": "The discount goes on the line, not in the notes: the invoice only shows the one on the line.",
+   "fonte": "gx-notes.md no. 4",
+   "citazione": "It is not on the invoice, and then the customer calls, angry."
+  },
+  {
+   "id": "S11",
+   "nome": "Below €150, delivery is charged",
+   "testo": "Below €150 before tax GX adds €12 for delivery, except for customers on price list L1.",
+   "fonte": "gx-notes.md; glossary.md",
+   "citazione": "Below €150 before tax, GX adds a “Delivery charge” line of €12."
+  },
+  {
+   "id": "S12",
+   "nome": "GX sets the price",
+   "testo": "GX fills in the price from the customer's price list, and it cannot be changed.",
+   "fonte": "gx-notes.md, “New order”",
+   "citazione": "GX fills in the price from the customer's price list, do not touch it."
+  }
+ ],
+ "missioni": [
+  {
+   "id": "scheda",
+   "titolo": "Read the customer page",
+   "consegna": "Furlan Electrical calls about an order of around €2,000. Open their page: does it fit within the credit limit, or will it need approval?",
+   "pezzi": [
+    "S04",
+    "S05"
+   ]
+  },
+  {
+   "id": "semplice",
+   "titolo": "A simple order",
+   "consegna": "Moretto Systems orders 100 m of FG16 cable and 2 rolls of 25 mm conduit for the site at Via Roma 12, Treviso. Enter it and confirm it.",
+   "pezzi": [
+    "S08",
+    "S11",
+    "S12"
+   ]
+  },
+  {
+   "id": "nonbasta",
+   "titolo": "The item that is not enough",
+   "consegna": "Moretto Systems wants 30 16A circuit breakers for the site at Via Roma 12, Treviso. Look carefully at the item's numbers before you say yes.",
+   "pezzi": [
+    "S01",
+    "S02"
+   ]
+  },
+  {
+   "id": "urgente",
+   "titolo": "An urgent order",
+   "consegna": "It is 10:40. Furlan Electrical needs 20 Schuko sockets on site today (Via Piave 3, Mestre). Get the order out today.",
+   "pezzi": [
+    "S06",
+    "S07"
+   ]
+  },
+  {
+   "id": "bloccato",
+   "titolo": "The customer you cannot serve",
+   "consegna": "Dal Bo Hardware wants 50 Schuko sockets. Try to enter the order.",
+   "pezzi": [
+    "S03"
+   ]
+  },
+  {
+   "id": "intero",
+   "titolo": "An order over the limit",
+   "consegna": "Sartor Maintenance asks for 30 Schuko sockets in a single request. Enter the order and tell Paola if it needs her approval.",
+   "pezzi": [
+    "S05",
+    "S04"
+   ]
+  },
+  {
+   "id": "sconto",
+   "titolo": "The discount on the phone",
+   "consegna": "Moretto Systems asks for 8% off the 200 Schuko sockets for the site at Via Roma 12, Treviso. Marco said yes. Enter it the right way.",
+   "pezzi": [
+    "S09",
+    "S10"
+   ]
+  }
+ ],
+ "interfaccia": {
+  "testid": [
+   {
+    "id": "cliente-scegli",
+    "cosa": "customer drop-down, value = customer code"
+   },
+   {
+    "id": "cliente-stato",
+    "cosa": "customer status"
+   },
+   {
+    "id": "cliente-tipo",
+    "cosa": "type"
+   },
+   {
+    "id": "cliente-listino",
+    "cosa": "price list"
+   },
+   {
+    "id": "fido",
+    "cosa": "credit limit"
+   },
+   {
+    "id": "esposizione",
+    "cosa": "balance owed"
+   },
+   {
+    "id": "fido-residuo",
+    "cosa": "credit limit minus balance owed"
+   },
+   {
+    "id": "articolo-scegli",
+    "cosa": "item drop-down, value = item code"
+   },
+   {
+    "id": "quantita",
+    "cosa": "quantity on the line"
+   },
+   {
+    "id": "sconto",
+    "cosa": "line discount in %"
+   },
+   {
+    "id": "sconto-autorizzato",
+    "cosa": "name of the person authorising the discount"
+   },
+   {
+    "id": "giacenza",
+    "cosa": "stock on hand of the item, in large type"
+   },
+   {
+    "id": "impegnato",
+    "cosa": "reserved"
+   },
+   {
+    "id": "disponibile",
+    "cosa": "available, smaller"
+   },
+   {
+    "id": "in-arrivo",
+    "cosa": "arrival date"
+   },
+   {
+    "id": "aggiungi-riga",
+    "cosa": "adds the line"
+   },
+   {
+    "id": "righe",
+    "cosa": "body of the table of lines"
+   },
+   {
+    "id": "scelta-disponibilita",
+    "cosa": "box that appears if the quantity is higher than the available one"
+   },
+   {
+    "id": "scelta-parziale",
+    "cosa": "partial delivery"
+   },
+   {
+    "id": "scelta-attendi",
+    "cosa": "wait for arrival"
+   },
+   {
+    "id": "urgente",
+    "cosa": "Urgent box"
+   },
+   {
+    "id": "data-consegna",
+    "cosa": "delivery date worked out"
+   },
+   {
+    "id": "cantiere",
+    "cosa": "site reference"
+   },
+   {
+    "id": "note",
+    "cosa": "notes"
+   },
+   {
+    "id": "imponibile",
+    "cosa": "total before tax"
+   },
+   {
+    "id": "spese-trasporto",
+    "cosa": "delivery charge"
+   },
+   {
+    "id": "totale",
+    "cosa": "total"
+   },
+   {
+    "id": "avviso",
+    "cosa": "messages from GX"
+   },
+   {
+    "id": "esito",
+    "cosa": "outcome of the confirmation"
+   },
+   {
+    "id": "salva-bozza",
+    "cosa": "save draft"
+   },
+   {
+    "id": "conferma",
+    "cosa": "confirm order"
+   },
+   {
+    "id": "nuovo-ordine",
+    "cosa": "clears the order"
+   },
+   {
+    "id": "missioni",
+    "cosa": "list of missions"
+   },
+   {
+    "id": "missione-consegna",
+    "cosa": "text of the current mission"
+   },
+   {
+    "id": "ora",
+    "cosa": "time of the exercise"
+   },
+   {
+    "id": "fido-ordinario",
+    "cosa": "Go ahead without approval"
+   },
+   {
+    "id": "fido-approva",
+    "cosa": "Ask for approval"
+   },
+   {
+    "id": "avvisa-paola",
+    "cosa": "Report the draft"
+   },
+   {
+    "id": "chiedi-consegna",
+    "cosa": "Ask for the delivery preference"
+   },
+   {
+    "id": "missione-scheda",
+    "cosa": "Read the customer page"
+   },
+   {
+    "id": "missione-semplice",
+    "cosa": "A simple order"
+   },
+   {
+    "id": "missione-nonbasta",
+    "cosa": "The item that is not enough"
+   },
+   {
+    "id": "missione-urgente",
+    "cosa": "An urgent order"
+   },
+   {
+    "id": "missione-bloccato",
+    "cosa": "The customer you cannot serve"
+   },
+   {
+    "id": "missione-sconto",
+    "cosa": "The discount on the phone"
+   },
+   {
+    "id": "missione-intero",
+    "cosa": "Open the mission over the limit"
+   },
+   {
+    "id": "segnala-fido",
+    "cosa": "Tell Paola about the credit limit"
+   }
+  ],
+  "stato": [
+   {
+    "percorso": "ordine.cliente",
+    "cosa": "customer code or null"
+   },
+   {
+    "percorso": "ordine.n_righe",
+    "cosa": "number of lines"
+   },
+   {
+    "percorso": "ordine.urgente",
+    "cosa": "true/false"
+   },
+   {
+    "percorso": "ordine.consegna",
+    "cosa": "oggi | domani"
+   },
+   {
+    "percorso": "ordine.evasione",
+    "cosa": "completa | da_scegliere | parziale | attendi"
+   },
+   {
+    "percorso": "ordine.imponibile",
+    "cosa": "number, 2 decimals"
+   },
+   {
+    "percorso": "ordine.spese_trasporto",
+    "cosa": "0 o 12"
+   },
+   {
+    "percorso": "ordine.totale",
+    "cosa": "total before tax + delivery"
+   },
+   {
+    "percorso": "ordine.stato",
+    "cosa": "nuovo | bozza | confermato | da_approvare"
+   },
+   {
+    "percorso": "ordine.ultimo_rifiuto",
+    "cosa": "code of the last refusal: cliente_bloccato, cantiere_mancante, sconto_non_autorizzato, sconto_oltre_limite, disponibilita_da_scegliere, nessun_cliente, nessuna_riga, riga_incompleta, or empty"
+   },
+   {
+    "percorso": "missioni.<id>.fatta",
+    "cosa": "mission completed"
+   }
+  ]
+ },
+ "specifica": "# GX simulator — the first week in the sales office\n\n## What to build\nA single page with two columns. On the left, in the kit's style (tai-* classes), the missions panel: list, current\nmission highlighted, text of the task, and a line on who to ask about what (Paola: blocked customers and credit;\nMarco: discounts; Stefano: urgent orders after 11; Giulia: GX).\nOn the right the window \"GX · New customer order\", looking like a real management system (dark blue bar, grey boxes,\nsmall dense text): it must look like business software, not a game.\n\n## Data (made up)\nCustomers (code · name · type · price list · credit limit · balance owed · status):\n- C-1042 · Furlan Electrical · Installer · L2 · €5,000 · €3,200 · Active\n- C-1107 · Moretto Systems · Installer · L1 · €15,000 · €2,100 · Active\n- C-2210 · Sartor Maintenance · Maintenance · L3 · €2,000 · €1,900 · Active\n- C-3021 · Dal Bo Hardware · Reseller · L2 · €3,000 · €3,400 · Blocked\n\nItems (code · description · on hand · reserved · arrival · price L1/L2/L3):\n- CV-FG16-2.5 · FG16OR16 cable 3G2.5 (per metre) · 1200 · 300 · — · 1.10/1.25/1.40\n- INT-MT-16 · Circuit breaker 1P+N 16A · 45 · 25 · 18 December · 9.80/11.20/12.90\n- TB-COR-25 · Corrugated conduit 25 mm, 50 m roll · 60 · 10 · — · 14.50/16.00/18.20\n- PL-LED-36 · LED ceiling light 36W · 8 · 8 · 22 December · 31.00/35.00/39.00\n- PR-SCH-10 · Schuko socket 10/16A · 300 · 40 · — · 3.10/3.60/4.10\nAvailable = on hand − reserved. On the item the stock on hand is in large type and the available quantity in small type,\nas in the real GX: this is where new people go wrong.\n\n## GX rules\n1. Add line: it needs the customer (otherwise refusal `nessun_cliente`), an item and a quantity > 0\n   (`riga_incompleta`). Price from the customer's price list, not editable.\n2. Line discount: above 15% → refusal `sconto_oltre_limite` (the line does not go in). Above 5% without \"Marco\" in the\n   field \"Discount authorised by\" → refusal `sconto_non_autorizzato`. Up to 5% free.\n3. After adding the line: if the quantity is higher than AVAILABLE (not the stock on hand), `ordine.evasione` =\n   `da_scegliere` and the box `scelta-disponibilita` appears with the buttons partial delivery (`parziale`) and wait for\n   arrival (`attendi`).\n4. Total before tax = sum of quantity × price × (1 − discount/100), rounded to the cent. If it is above 0 and below €150\n   and the price list is not L1, delivery charge €12, otherwise 0.\n5. Delivery: `oggi` (today) if the Urgent box is ticked and TAI.ora() is before 11:00, otherwise `domani` (tomorrow). It is\n   worked out again when the box changes.\n6. Confirm, checking in this order: no customer; no lines; Blocked customer → refusal `cliente_bloccato`, the order stays\n   `nuovo`, a message that mentions \"blocked\" and Paola, and the \"why\" panel; Installer without a site →\n   `cantiere_mancante` (a message that mentions \"site\"); delivery still to be chosen → `disponibilita_da_scegliere`. Then:\n   if balance owed + total > credit limit → status `da_approvare` with a yellow warning; otherwise `confermato`. Event\n   `ordine_confermato`.\n7. Save draft: status `bozza`, always possible.\n8. After a confirmation, if the notes contain \"urgent\" and the box is empty: event `nota_urgente_ignorata` and \"why\"\n   panel: the warehouse only reads the box, the order leaves tomorrow and the crew is left on site without materials.\n\n## Missions\nSeven missions (scheda, semplice, nonbasta, urgente, bloccato, intero, sconto) with the text in the contract.\nEach one completes by itself when the learner does the right thing, with a \"why\" panel in the ok tone saying what was\navoided. The next mission becomes the current one.\n\n## State to keep up to date\nAll the `ordine.*` paths of the interface, always, with TAI.set. Numeric values as numbers.\n\n## Completing the missions\nCheck the exact orders of the task, including customer, quantity, discount and site.\nFor the customer page ask for two decisions (€2,000 and then €1,500, with €1,800 of credit left).\nFor availability the customer, if asked, wants a partial delivery. For the block, the draft must be reported to Paola.\nRecord completion only after the expected actions.\nIn the mission intero recognise two partial orders for the same request; complete it only after a whole order sent for\napproval and reported to Paola.\n",
+ "prove": [
+  {
+   "id": "P01",
+   "regola": "A blocked customer cannot be confirmed",
+   "pezzo": "S03",
+   "missione": "bloccato",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-3021"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "10"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.ultimo_rifiuto",
+     "valore": "cliente_bloccato"
+    },
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.stato",
+     "valore": "nuovo"
+    },
+    {
+     "tipo": "testo",
+     "testid": "avviso",
+     "percorso": "",
+     "valore": "blocked"
+    }
+   ]
+  },
+  {
+   "id": "P02",
+   "regola": "A blocked customer is only saved as a draft",
+   "pezzo": "S03",
+   "missione": "bloccato",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-3021"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "10"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "salva-bozza",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.stato",
+     "valore": "bozza"
+    }
+   ]
+  },
+  {
+   "id": "P03",
+   "regola": "Balance owed plus order over the limit: the order goes To be approved",
+   "pezzo": "S04",
+   "missione": "scheda",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-2210"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "30"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.totale",
+     "valore": "135"
+    },
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.stato",
+     "valore": "da_approvare"
+    }
+   ]
+  },
+  {
+   "id": "P04",
+   "regola": "Balance owed plus order within the limit: the order is confirmed",
+   "pezzo": "S04",
+   "missione": "scheda",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-2210"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "20"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.totale",
+     "valore": "94"
+    },
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.stato",
+     "valore": "confermato"
+    }
+   ]
+  },
+  {
+   "id": "P05",
+   "regola": "The quantity is compared with the available one, not with the stock on hand",
+   "pezzo": "S01",
+   "missione": "nonbasta",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "INT-MT-16"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "30"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.evasione",
+     "valore": "da_scegliere"
+    },
+    {
+     "tipo": "visibile",
+     "testid": "scelta-disponibilita",
+     "percorso": "",
+     "valore": ""
+    }
+   ]
+  },
+  {
+   "id": "P06",
+   "regola": "Within the available quantity there is nothing to choose",
+   "pezzo": "S01",
+   "missione": "nonbasta",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "INT-MT-16"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "20"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.evasione",
+     "valore": "completa"
+    },
+    {
+     "tipo": "nascosto",
+     "testid": "scelta-disponibilita",
+     "percorso": "",
+     "valore": ""
+    }
+   ]
+  },
+  {
+   "id": "P07",
+   "regola": "Above the available quantity you choose partial delivery, then confirm",
+   "pezzo": "S02",
+   "missione": "nonbasta",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "INT-MT-16"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "50"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "scelta-parziale",
+     "valore": ""
+    },
+    {
+     "azione": "compila",
+     "testid": "cantiere",
+     "valore": "Via Roma 12, Treviso"
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.evasione",
+     "valore": "parziale"
+    },
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.stato",
+     "valore": "confermato"
+    }
+   ]
+  },
+  {
+   "id": "P08",
+   "regola": "Without choosing partial or wait, the order is not confirmed",
+   "pezzo": "S02",
+   "missione": "nonbasta",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "INT-MT-16"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "50"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "compila",
+     "testid": "cantiere",
+     "valore": "Via Roma 12, Treviso"
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.ultimo_rifiuto",
+     "valore": "disponibilita_da_scegliere"
+    }
+   ]
+  },
+  {
+   "id": "P09",
+   "regola": "Urgent and confirmed before 11: delivery today",
+   "pezzo": "S06",
+   "missione": "urgente",
+   "passi": [
+    {
+     "azione": "apri",
+     "testid": "",
+     "valore": "?ora=10:40"
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1042"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "20"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "compila",
+     "testid": "cantiere",
+     "valore": "Via Piave 3, Mestre"
+    },
+    {
+     "azione": "spunta",
+     "testid": "urgente",
+     "valore": "si"
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.consegna",
+     "valore": "oggi"
+    },
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.stato",
+     "valore": "confermato"
+    }
+   ]
+  },
+  {
+   "id": "P10",
+   "regola": "Urgent and confirmed after 11: delivery the next day",
+   "pezzo": "S06",
+   "missione": "urgente",
+   "passi": [
+    {
+     "azione": "apri",
+     "testid": "",
+     "valore": "?ora=11:20"
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1042"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "20"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "compila",
+     "testid": "cantiere",
+     "valore": "Via Piave 3, Mestre"
+    },
+    {
+     "azione": "spunta",
+     "testid": "urgente",
+     "valore": "si"
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.consegna",
+     "valore": "domani"
+    }
+   ]
+  },
+  {
+   "id": "P11",
+   "regola": "URGENT written in the notes does not make the order urgent",
+   "pezzo": "S07",
+   "missione": "urgente",
+   "passi": [
+    {
+     "azione": "apri",
+     "testid": "",
+     "valore": "?ora=09:30"
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1042"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "20"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "compila",
+     "testid": "cantiere",
+     "valore": "Via Piave 3, Mestre"
+    },
+    {
+     "azione": "compila",
+     "testid": "note",
+     "valore": "URGENT!! needed this morning"
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.urgente",
+     "valore": "false"
+    },
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.consegna",
+     "valore": "domani"
+    },
+    {
+     "tipo": "evento",
+     "testid": "",
+     "percorso": "",
+     "valore": "nota_urgente_ignorata"
+    },
+    {
+     "tipo": "visibile",
+     "testid": "tai-spiega",
+     "percorso": "",
+     "valore": ""
+    }
+   ]
+  },
+  {
+   "id": "P12",
+   "regola": "For an installer the site reference is mandatory",
+   "pezzo": "S08",
+   "missione": "semplice",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1042"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "10"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.ultimo_rifiuto",
+     "valore": "cantiere_mancante"
+    },
+    {
+     "tipo": "testo",
+     "testid": "avviso",
+     "percorso": "",
+     "valore": "site"
+    }
+   ]
+  },
+  {
+   "id": "P13",
+   "regola": "8% discount without authorisation: the line does not go in",
+   "pezzo": "S09",
+   "missione": "sconto",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "200"
+    },
+    {
+     "azione": "compila",
+     "testid": "sconto",
+     "valore": "8"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.n_righe",
+     "valore": "0"
+    },
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.ultimo_rifiuto",
+     "valore": "sconto_non_autorizzato"
+    }
+   ]
+  },
+  {
+   "id": "P14",
+   "regola": "8% discount authorised by Marco: the line goes in",
+   "pezzo": "S09",
+   "missione": "sconto",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "200"
+    },
+    {
+     "azione": "compila",
+     "testid": "sconto",
+     "valore": "8"
+    },
+    {
+     "azione": "compila",
+     "testid": "sconto-autorizzato",
+     "valore": "Marco Bellin"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.n_righe",
+     "valore": "1"
+    },
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.imponibile",
+     "valore": "570.4"
+    }
+   ]
+  },
+  {
+   "id": "P15",
+   "regola": "5% discount without authorisation: the line goes in",
+   "pezzo": "S09",
+   "missione": "sconto",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "200"
+    },
+    {
+     "azione": "compila",
+     "testid": "sconto",
+     "valore": "5"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.n_righe",
+     "valore": "1"
+    }
+   ]
+  },
+  {
+   "id": "P16",
+   "regola": "Discount above 15%: GX does not accept it even with authorisation",
+   "pezzo": "S09",
+   "missione": "sconto",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "200"
+    },
+    {
+     "azione": "compila",
+     "testid": "sconto",
+     "valore": "18"
+    },
+    {
+     "azione": "compila",
+     "testid": "sconto-autorizzato",
+     "valore": "Marco Bellin"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.n_righe",
+     "valore": "0"
+    },
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.ultimo_rifiuto",
+     "valore": "sconto_oltre_limite"
+    }
+   ]
+  },
+  {
+   "id": "P17",
+   "regola": "Below €150 before tax, €12 of delivery is added",
+   "pezzo": "S11",
+   "missione": "semplice",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1042"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "10"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.imponibile",
+     "valore": "36"
+    },
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.spese_trasporto",
+     "valore": "12"
+    }
+   ]
+  },
+  {
+   "id": "P18",
+   "regola": "Customers on price list L1 are not charged for delivery",
+   "pezzo": "S11",
+   "missione": "semplice",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "10"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.spese_trasporto",
+     "valore": "0"
+    }
+   ]
+  },
+  {
+   "id": "P19",
+   "regola": "Above €150 before tax, no delivery charge",
+   "pezzo": "S11",
+   "missione": "semplice",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1042"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "CV-FG16-2.5"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "130"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.imponibile",
+     "valore": "162.5"
+    },
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "ordine.spese_trasporto",
+     "valore": "0"
+    }
+   ]
+  },
+  {
+   "id": "P20",
+   "missione": "scheda",
+   "pezzo": "S04",
+   "regola": "Choosing the customer and getting the limit wrong leaves the mission open",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1042"
+    },
+    {
+     "azione": "click",
+     "testid": "fido-ordinario",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.scheda.fatta",
+     "valore": "false"
+    }
+   ]
+  },
+  {
+   "id": "P21",
+   "missione": "scheda",
+   "pezzo": "S04",
+   "regola": "Two right decisions with different amounts complete the customer page",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1042"
+    },
+    {
+     "azione": "click",
+     "testid": "fido-approva",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "fido-ordinario",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.scheda.fatta",
+     "valore": "true"
+    }
+   ]
+  },
+  {
+   "id": "P22",
+   "missione": "scheda",
+   "pezzo": "S04",
+   "regola": "The second case needs a new decision",
+   "passi": [
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1042"
+    },
+    {
+     "azione": "click",
+     "testid": "fido-approva",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "fido-approva",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.scheda.fatta",
+     "valore": "false"
+    }
+   ]
+  },
+  {
+   "id": "P23",
+   "missione": "semplice",
+   "pezzo": "S08",
+   "regola": "A wrong quantity leaves the task open",
+   "passi": [
+    {
+     "azione": "click",
+     "testid": "missione-semplice",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "CV-FG16-2.5"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "10"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "TB-COR-25"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "2"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "compila",
+     "testid": "cantiere",
+     "valore": "via Roma 12, Treviso"
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.semplice.fatta",
+     "valore": "false"
+    }
+   ]
+  },
+  {
+   "id": "P24",
+   "missione": "semplice",
+   "pezzo": "S08",
+   "regola": "The customer gets the two lines and the site requested",
+   "passi": [
+    {
+     "azione": "click",
+     "testid": "missione-semplice",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "CV-FG16-2.5"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "100"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "TB-COR-25"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "2"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "compila",
+     "testid": "cantiere",
+     "valore": "via Roma 12, Treviso"
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.semplice.fatta",
+     "valore": "true"
+    }
+   ]
+  },
+  {
+   "id": "P25",
+   "missione": "nonbasta",
+   "pezzo": "S01",
+   "regola": "The player asks the customer and respects their preference",
+   "passi": [
+    {
+     "azione": "click",
+     "testid": "missione-nonbasta",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "INT-MT-16"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "30"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "chiedi-consegna",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "scelta-parziale",
+     "valore": ""
+    },
+    {
+     "azione": "compila",
+     "testid": "cantiere",
+     "valore": "via Roma 12, Treviso"
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.nonbasta.fatta",
+     "valore": "true"
+    }
+   ]
+  },
+  {
+   "id": "P26",
+   "missione": "nonbasta",
+   "pezzo": "S01",
+   "regola": "Guessing the customer's preference does not complete the task",
+   "passi": [
+    {
+     "azione": "click",
+     "testid": "missione-nonbasta",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "INT-MT-16"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "30"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "scelta-parziale",
+     "valore": ""
+    },
+    {
+     "azione": "compila",
+     "testid": "cantiere",
+     "valore": "via Roma 12, Treviso"
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.nonbasta.fatta",
+     "valore": "false"
+    }
+   ]
+  },
+  {
+   "id": "P27",
+   "missione": "bloccato",
+   "pezzo": "S03",
+   "regola": "The request is saved and Paola is told",
+   "passi": [
+    {
+     "azione": "click",
+     "testid": "missione-bloccato",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-3021"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "50"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "salva-bozza",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "avvisa-paola",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.bloccato.fatta",
+     "valore": "true"
+    }
+   ]
+  },
+  {
+   "id": "P28",
+   "missione": "bloccato",
+   "pezzo": "S03",
+   "regola": "Saving the draft still leaves Paola to be told",
+   "passi": [
+    {
+     "azione": "click",
+     "testid": "missione-bloccato",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-3021"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "50"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "salva-bozza",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.bloccato.fatta",
+     "valore": "false"
+    }
+   ]
+  },
+  {
+   "id": "P29",
+   "missione": "urgente",
+   "pezzo": "S06",
+   "regola": "The urgent delivery matches the request",
+   "passi": [
+    {
+     "azione": "click",
+     "testid": "missione-urgente",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1042"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "20"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "spunta",
+     "testid": "urgente",
+     "valore": "si"
+    },
+    {
+     "azione": "compila",
+     "testid": "cantiere",
+     "valore": "via Piave 3, Mestre"
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.urgente.fatta",
+     "valore": "true"
+    }
+   ]
+  },
+  {
+   "id": "P30",
+   "missione": "urgente",
+   "pezzo": "S06",
+   "regola": "Ticking Urgent with the wrong quantity is not enough",
+   "passi": [
+    {
+     "azione": "click",
+     "testid": "missione-urgente",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1042"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "2"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "spunta",
+     "testid": "urgente",
+     "valore": "si"
+    },
+    {
+     "azione": "compila",
+     "testid": "cantiere",
+     "valore": "via Piave 3, Mestre"
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.urgente.fatta",
+     "valore": "false"
+    }
+   ]
+  },
+  {
+   "id": "P31",
+   "missione": "sconto",
+   "pezzo": "S09",
+   "regola": "Applies the agreed discount to the whole supply",
+   "passi": [
+    {
+     "azione": "click",
+     "testid": "missione-sconto",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "compila",
+     "testid": "sconto",
+     "valore": "8"
+    },
+    {
+     "azione": "compila",
+     "testid": "sconto-autorizzato",
+     "valore": "Marco"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "200"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "compila",
+     "testid": "cantiere",
+     "valore": "via Roma 12, Treviso"
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.sconto.fatta",
+     "valore": "true"
+    }
+   ]
+  },
+  {
+   "id": "P32",
+   "missione": "sconto",
+   "pezzo": "S09",
+   "regola": "A discount on the wrong quantity is not enough",
+   "passi": [
+    {
+     "azione": "click",
+     "testid": "missione-sconto",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-1107"
+    },
+    {
+     "azione": "compila",
+     "testid": "sconto",
+     "valore": "8"
+    },
+    {
+     "azione": "compila",
+     "testid": "sconto-autorizzato",
+     "valore": "Marco"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "20"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "compila",
+     "testid": "cantiere",
+     "valore": "via Roma 12, Treviso"
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.sconto.fatta",
+     "valore": "false"
+    }
+   ]
+  },
+  {
+   "id": "P33",
+   "regola": "Two orders of 15 for the same request leave the mission open",
+   "missione": "intero",
+   "pezzo": "S05",
+   "passi": [
+    {
+     "azione": "click",
+     "testid": "missione-intero",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-2210"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "15"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "nuovo-ordine",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-2210"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "15"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.intero.fatta",
+     "valore": "false"
+    },
+    {
+     "tipo": "evento",
+     "testid": "",
+     "percorso": "",
+     "valore": "richiesta_spezzata"
+    }
+   ]
+  },
+  {
+   "id": "P34",
+   "regola": "One whole order of 30 goes to Paola",
+   "missione": "intero",
+   "pezzo": "S05",
+   "passi": [
+    {
+     "azione": "click",
+     "testid": "missione-intero",
+     "valore": ""
+    },
+    {
+     "azione": "scegli",
+     "testid": "cliente-scegli",
+     "valore": "C-2210"
+    },
+    {
+     "azione": "scegli",
+     "testid": "articolo-scegli",
+     "valore": "PR-SCH-10"
+    },
+    {
+     "azione": "compila",
+     "testid": "quantita",
+     "valore": "30"
+    },
+    {
+     "azione": "click",
+     "testid": "aggiungi-riga",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "conferma",
+     "valore": ""
+    },
+    {
+     "azione": "click",
+     "testid": "segnala-fido",
+     "valore": ""
+    }
+   ],
+   "attese": [
+    {
+     "tipo": "stato",
+     "testid": "",
+     "percorso": "missioni.intero.fatta",
+     "valore": "true"
+    }
+   ]
+  }
+ ]
+}

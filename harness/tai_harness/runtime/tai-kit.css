@@ -1,0 +1,27 @@
+/* tai-kit.css — base style shared by all the generated apps: the daytime look of Training AI (light blue, burgundy).
+   The generated app can add its own CSS, but it starts from here. */
+:root{--tai-bg:#e3eef5;--tai-panel:#fff;--tai-ink:#350a1f;--tai-mute:#6b4a5c;--tai-line:#cfdde6;
+  --tai-ok:#1f6b55;--tai-okbg:#ddeee6;--tai-warn:#7a4b00;--tai-warnbg:#ffe9c4;--tai-bad:#b3331d;--tai-badbg:#fde3da;
+  --tai-blu:#4a0f2a;--tai-blubg:#f0e2e8;--tai-r:4px;
+  --tai-fh:system-ui,-apple-system,"Segoe UI",sans-serif;--tai-fb:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tai-bg);color:var(--tai-ink);font:15px/1.5 var(--tai-fb);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--tai-fh);font-weight:650;letter-spacing:-.01em;line-height:1.2;margin:0 0 8px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #f26b4e;outline-offset:2px}
+.tai-panel{background:var(--tai-panel);border-radius:var(--tai-r);padding:20px;box-shadow:10px 14px 24px -10px rgba(84,122,148,.45)}
+.tai-btn{border:0;background:var(--tai-blu);color:#fff;border-radius:3px;padding:9px 18px;min-height:42px;font-weight:600;cursor:pointer}
+.tai-btn:disabled{opacity:.4;cursor:not-allowed}
+.tai-ghost{background:#fff;color:var(--tai-ink);box-shadow:inset 0 0 0 1px var(--tai-mute)}
+.tai-tag{display:inline-block;font-size:13px;font-weight:600;color:var(--tai-mute)}
+.tai-tag.ok{color:var(--tai-ok)}.tai-tag.warn{color:var(--tai-warn)}.tai-tag.bad{color:var(--tai-bad)}
+.tai-avviso{border-radius:3px;padding:10px 14px;margin:8px 0;font-size:14px}
+.tai-avviso.warn{background:var(--tai-warnbg);color:#5f3a00}.tai-avviso.bad{background:var(--tai-badbg);color:#8a2512}.tai-avviso.ok{background:var(--tai-okbg);color:#164c3c}
+.tai-spiega{position:fixed;left:18px;bottom:18px;max-width:380px;background:var(--tai-blu);color:#fff;border-radius:var(--tai-r);padding:18px 20px;box-shadow:16px 22px 40px -10px rgba(53,10,31,.5);z-index:50}
+.tai-spiega[data-tono=ok]{background:var(--tai-ok)}
+.tai-spiega p{margin:6px 0 14px;color:#fbeee4}
+.tai-spiega .tai-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.tai-missioni{list-style:none;margin:0;padding:0}
+.tai-missioni li{padding:10px 12px;border-top:1px solid var(--tai-line);cursor:pointer}
+.tai-missioni li.fatta{color:var(--tai-ok)}
+.tai-missioni li.corrente{background:var(--tai-bg);box-shadow:inset 4px 0 0 var(--tai-blu);font-weight:600}

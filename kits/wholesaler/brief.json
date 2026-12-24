@@ -1,0 +1,16 @@
+{
+  "azienda": "Company X Supplies, electrical wholesaler",
+  "titolo": "The first week in the sales office: entering orders correctly in GX",
+  "per_chi": "People joining the sales office: new hires and university interns, in their first five days. They know neither GX nor electrical supplies.",
+  "obiettivo": "By the end of the week they can enter a phone order in GX on their own, checking customer, availability and urgency, and they know when to stop and who to pass it to.",
+  "errori_da_allenare": [
+    "Looks at the stock on hand instead of the available quantity and promises a delivery that cannot be made: the installer is left on site without materials.",
+    "Writes URGENT in the notes instead of ticking the Urgent box: the warehouse does not read the notes and the order leaves the next day.",
+    "Splits an order in two so that the credit limit check does not trigger: it is forbidden, and accounts only notice at the end of the month.",
+    "Applies a line discount above 5% without asking Marco."
+  ],
+  "tempo": "Twenty minutes a day for five days, on the office computer, with Giulia there to answer questions.",
+  "misura": "How many orders Giulia has to correct in the second week. Today it is about one in four.",
+  "formato_preferito": null,
+  "note": "Customers in the exercises must be made up. Colleagues can appear with their own names."
+}

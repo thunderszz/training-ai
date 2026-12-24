@@ -1,0 +1,16 @@
+{
+  "azienda": "Company Y, a communications agency of thirty people",
+  "titolo": "Using AI well at work, and staying up to date",
+  "per_chi": "Everyone who uses the AI assistant: account managers, copywriters, designers, accounts. Almost all of them already use it, but each in their own way and without ever having learned it.",
+  "obiettivo": "Can decide when to use the AI assistant and when not to, gives it the right information without pasting confidential data, checks what it answers before using it, and knows every month what has changed.",
+  "errori_da_allenare": [
+    "Trusts an answer because it is well written: sends the customer a figure or a source that the assistant made up.",
+    "Pastes data into the assistant that must not leave the company: contracts, payslips, customers' contact lists.",
+    "Asks vaguely, gets a generic text and concludes that AI is useless.",
+    "Keeps working with the rules of six months ago: does not notice that a tool has changed, or that something forbidden is now allowed, or the other way round."
+  ],
+  "tempo": "Thirty minutes the first time, then ten minutes a month when the update sheet comes out. On a computer.",
+  "misura": "How many jobs come back because of mistakes that came from AI. In October there were seven.",
+  "formato_preferito": null,
+  "note": "It must not feel like a course on artificial intelligence: it has to start from everyday work. Customers and data in the exercises are made up."
+}

@@ -1,0 +1,16 @@
+{
+  "azienda": "Company Z Systems, sixty people between the offices and the workshop",
+  "titolo": "Spotting a scam and knowing what to do",
+  "per_chi": "Office staff who deal with email and the phone: accounts, purchasing, reception, sales. They are not technical.",
+  "obiettivo": "Recognises a suspicious request by email, by phone or in person, does not carry it out, and in the first ten minutes does the right things in the right order, even after making a mistake.",
+  "errori_da_allenare": [
+    "Changes a supplier's IBAN because an email that looks real asks for it: the transfer goes out and the money does not come back.",
+    "Rushes to carry out a request that seems to come from the owner, because it is urgent and confidential.",
+    "Realises they have clicked and tells nobody, out of embarrassment: the attack gains hours.",
+    "Switches the computer off or deletes the email, and whoever has to find out what happened has nothing left to look at."
+  ],
+  "tempo": "Fifteen minutes, then a surprise test every two months.",
+  "misura": "How many people raise the alarm within ten minutes of a test email. In September it was 11 out of 60.",
+  "formato_preferito": null,
+  "note": "It must not make people feel stupid for getting it wrong. It does not replace mandatory workplace safety training. Suppliers and emails in the exercises are made up."
+}

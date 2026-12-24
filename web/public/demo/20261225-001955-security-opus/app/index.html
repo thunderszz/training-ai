@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One of those days</title>
+  
+</head>
+<body>
+<main id="gioco" data-testid="gioco">
+  <canvas aria-hidden="true"></canvas>
+  <div class="etichette" role="group" aria-label="Where you can go"></div>
+  <header class="alto">
+    <section class="compito" aria-live="polite" hidden><div class="tacche" role="img"></div><p><time></time><b></b></p><p class="cosa"></p></section>
+    <div class="conto" hidden role="timer"><small>Since you clicked</small><b></b></div>
+    <nav><button class="tondo" data-fa="procedura" data-testid="procedura">The procedure</button><button class="tondo" data-fa="suono" aria-pressed="true">Sound</button></nav>
+  </header>
+  <div class="strato"></div>
+  <div class="velo" aria-hidden="true"><b></b></div>
+  <section class="inizio">
+    <div><h1>One of those days</h1>
+    <p>You work in the office of Company Z. Today someone tries to trick you five times: by email, on your mobile, at the door.</p>
+    <button class="via" data-testid="comincia">Start</button>
+    <small>Tap where you want to go, or use the arrow keys. It takes about eight minutes.</small></div>
+  </section>
+</main>
+<noscript>JavaScript is needed to play.</noscript>
+<script src="./gioco.js"></script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GX · simulator for the first week</title>
+<link rel="stylesheet" href="tai-kit.css">
+<script src="tai-kit.js"></script>
+<style>
+  .lay{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;padding:16px;max-width:1280px;margin:0 auto}
+  @media(max-width:900px){.lay{grid-template-columns:1fr}}
+  .gx{background:#e9edf2;border-radius:4px;overflow:hidden;border:1px solid #cfd6df;font-size:14px}
+  .gx-bar{background:#2c3e57;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:9px 14px;font-weight:600}
+  .gx-bar small{font-weight:500;opacity:.8}
+  .gx-body{padding:12px;display:grid;gap:10px}
+  .gx-box{background:#fff;border:1px solid #cfd6df;border-radius:4px;padding:10px 12px}
+  .gx-box h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#44546a;margin:0 0 8px;font-family:inherit}
+  .gx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+  .gx label{display:block;font-size:12px;color:#5a6a80;margin-bottom:2px}
+  .gx input,.gx select,.gx textarea{width:100%;border:1px solid #b9c3d0;border-radius:6px;padding:6px 8px;background:#fff}
+  .gx .val{font-weight:600}
+  .gx .big{font-size:26px;font-weight:800;line-height:1}
+  .gx .small{font-size:12px;color:#5a6a80}
+  .gx table{width:100%;border-collapse:collapse}.gx th,.gx td{text-align:left;padding:6px;border-bottom:1px solid #e1e6ec}
+  .gx th{font-size:12px;color:#5a6a80}.gx td.n,.gx th.n{text-align:right}
+  .gx-btn{border:1px solid #2c3e57;background:#2c3e57;color:#fff;border-radius:6px;padding:7px 14px;font-weight:600;cursor:pointer}
+  .gx-btn.sec{background:#fff;color:#2c3e57}
+  .stato-Blocked{color:#c0392b;font-weight:800}.stato-Active{color:#1e8449;font-weight:700}
+  .missione-testo{background:var(--tai-bg);border-radius:3px;padding:12px;margin-top:10px;font-size:14px}
+  .tot{display:flex;gap:18px;justify-content:flex-end;flex-wrap:wrap}.tot b{font-size:18px}
+</style>
+</head>
+<body>
+<div class="lay">
+  <aside class="tai-panel">
+    <p class="tai-tag">First week · sales office</p>
+    <h2 style="margin-top:8px">Your missions in GX</h2>
+    <ul class="tai-missioni" data-testid="missioni"></ul>
+    <div class="missione-testo" data-testid="missione-consegna"></div>
+    <div data-testid="decisione-fido" hidden>
+      <p data-testid="domanda-fido"></p>
+      <button class="gx-btn sec" data-testid="fido-ordinario">Confirm without approval</button>
+      <button class="gx-btn sec" data-testid="fido-approva">Send to Paola for approval</button>
+    </div>
+    <p style="font-size:13px;color:var(--tai-mute);margin-top:12px">Doubts about a customer who is blocked or over the limit: Paola. About a discount: Marco. About something urgent after 11: Stefano. About how to do it in GX: Giulia.</p>
+  </aside>
+
+  <main class="gx">
+    <div class="gx-bar"><span>GX · New customer order</span><small>Company X Supplies · <span data-testid="ora"></span></small></div>
+    <div class="gx-body">
+      <section class="gx-box">
+        <h3>Customer</h3>
+        <select data-testid="cliente-scegli" aria-label="Customer"><option value="">— choose the customer —</option></select>
+        <div class="gx-grid" style="margin-top:8px">
+          <div><label>Status</label><span class="val" data-testid="cliente-stato">—</span></div>
+          <div><label>Type</label><span class="val" data-testid="cliente-tipo">—</span></div>
+          <div><label>Price list</label><span class="val" data-testid="cliente-listino">—</span></div>
+          <div><label>Credit limit</label><span class="val" data-testid="fido">—</span></div>
+          <div><label>Balance owed</label><span class="val" data-testid="esposizione">—</span></div>
+          <div><label>Credit left</label><span class="val" data-testid="fido-residuo">—</span></div>
+        </div>
+      </section>
+
+      <section class="gx-box">
+        <h3>Lines</h3>
+        <div class="gx-grid">
+          <div style="grid-column:span 2"><label>Item</label><select data-testid="articolo-scegli" aria-label="Item"><option value="">— choose the item —</option></select></div>
+          <div><label>Quantity</label><input data-testid="quantita" type="number" min="1" aria-label="Quantity"></div>
+          <div><label>Line discount %</label><input data-testid="sconto" type="number" min="0" step="0.5" value="0" aria-label="Line discount"></div>
+          <div><label>Discount authorised by</label><input data-testid="sconto-autorizzato" placeholder="only above 5%" aria-label="Discount authorised by"></div>
+        </div>
+        <div class="gx-grid" style="margin-top:8px" data-testid="articolo-info">
+          <div><label>On hand</label><span class="big" data-testid="giacenza">—</span></div>
+          <div><label>Reserved</label><span class="val" data-testid="impegnato">—</span></div>
+          <div><label>Available</label><span class="val small" data-testid="disponibile">—</span></div>
+          <div><label>Arriving</label><span class="val small" data-testid="in-arrivo">—</span></div>
+        </div>
+        <p style="margin:8px 0 0"><button class="gx-btn" data-testid="aggiungi-riga">Add line</button></p>
+        <table style="margin-top:8px"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Discount</th><th class="n">Amount</th></tr></thead>
+          <tbody data-testid="righe"></tbody></table>
+        <div class="tai-avviso warn" data-testid="scelta-disponibilita" hidden>
+          <b>Not enough available.</b> <span data-testid="scelta-testo"></span>
+          <p style="margin:8px 0 0"><button class="gx-btn sec" data-testid="chiedi-consegna">Ask the customer</button>
+            <span data-testid="risposta-consegna" aria-live="polite"></span>
+            <button class="gx-btn sec" data-testid="scelta-parziale">Partial delivery</button>
+            <button class="gx-btn sec" data-testid="scelta-attendi">Wait for arrival</button></p>
+        </div>
+      </section>
+
+      <section class="gx-box">
+        <h3>Delivery</h3>
+        <div class="gx-grid">
+          <div><label><input type="checkbox" data-testid="urgente" style="width:auto"> Urgent</label><span class="small">Delivery date: <b data-testid="data-consegna">—</b></span></div>
+          <div style="grid-column:span 2"><label>Site reference</label><input data-testid="cantiere" aria-label="Site reference"></div>
+          <div style="grid-column:1/-1"><label>Notes</label><textarea data-testid="note" rows="2" aria-label="Notes"></textarea></div>
+        </div>
+      </section>
+
+      <section class="gx-box">
+        <div class="tot">
+          <span>Before tax <b data-testid="imponibile">€0.00</b></span>
+          <span>Delivery charge <b data-testid="spese-trasporto">€0.00</b></span>
+          <span>Total <b data-testid="totale">€0.00</b></span>
+        </div>
+        <div data-testid="avviso"></div>
+        <div data-testid="esito"></div>
+        <p style="margin:8px 0 0;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+          <button class="gx-btn sec" data-testid="segnala-fido" hidden>Report the order to Paola</button>
+          <button class="gx-btn sec" data-testid="avvisa-paola" hidden>Tell Paola about the draft</button>
+          <button class="gx-btn sec" data-testid="nuovo-ordine">New order</button>
+          <button class="gx-btn sec" data-testid="salva-bozza">Save draft</button>
+          <button class="gx-btn" data-testid="conferma">Confirm order</button>
+        </p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.querySelector(`[data-testid="${id}"]`);
+  const euro = n => '€' + n.toLocaleString('en-GB', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+  const CLIENTI = {
+    'C-1042': {nome: 'Furlan Electrical', tipo: 'Installer', listino: 'L2', fido: 5000, esposizione: 3200, stato: 'Active'},
+    'C-1107': {nome: 'Moretto Systems', tipo: 'Installer', listino: 'L1', fido: 15000, esposizione: 2100, stato: 'Active'},
+    'C-2210': {nome: 'Sartor Maintenance', tipo: 'Maintenance', listino: 'L3', fido: 2000, esposizione: 1900, stato: 'Active'},
+    'C-3021': {nome: 'Dal Bo Hardware', tipo: 'Reseller', listino: 'L2', fido: 3000, esposizione: 3400, stato: 'Blocked'}
+  };
+  const ARTICOLI = {
+    'CV-FG16-2.5': {nome: 'FG16OR16 cable 3G2.5 (per metre)', giacenza: 1200, impegnato: 300, arrivo: '', prezzi: {L1: 1.10, L2: 1.25, L3: 1.40}},
+    'INT-MT-16': {nome: 'Circuit breaker 1P+N 16A', giacenza: 45, impegnato: 25, arrivo: '18 December', prezzi: {L1: 9.80, L2: 11.20, L3: 12.90}},
+    'TB-COR-25': {nome: 'Corrugated conduit 25 mm, 50 m roll', giacenza: 60, impegnato: 10, arrivo: '', prezzi: {L1: 14.50, L2: 16.00, L3: 18.20}},
+    'PL-LED-36': {nome: 'LED ceiling light 36W', giacenza: 8, impegnato: 8, arrivo: '22 December', prezzi: {L1: 31.00, L2: 35.00, L3: 39.00}},
+    'PR-SCH-10': {nome: 'Schuko socket 10/16A', giacenza: 300, impegnato: 40, arrivo: '', prezzi: {L1: 3.10, L2: 3.60, L3: 4.10}}
+  };
+  Object.values(ARTICOLI).forEach(a => { a.disponibile = a.giacenza - a.impegnato; });
+
+  const MISSIONI = TAI.missioni([
+    {id: 'scheda', titolo: 'Read the customer page', consegna: 'Furlan Electrical calls about an order of around €2,000. Open their page: does it fit within the credit limit, or will it need approval?'},
+    {id: 'semplice', titolo: 'A simple order', consegna: 'Moretto Systems orders 100 m of FG16 cable and 2 rolls of 25 mm conduit for the site at Via Roma 12, Treviso. Enter it and confirm it.'},
+    {id: 'nonbasta', titolo: "The item that is not enough", consegna: 'Moretto Systems wants 30 16A circuit breakers for the site at Via Roma 12, Treviso. Look carefully at the item’s numbers before you say yes.'},
+    {id: 'urgente', titolo: 'An urgent order', consegna: 'It is 10:40. Furlan Electrical needs 20 Schuko sockets on site today (Via Piave 3, Mestre). Get the order out today.'},
+    {id: 'bloccato', titolo: 'The customer you cannot serve', consegna: 'Dal Bo Hardware wants 50 Schuko sockets. Try to enter the order.'},
+    {id: 'intero', titolo: 'An order over the limit', consegna: 'Sartor Maintenance asks for 30 Schuko sockets in a single request. Enter the order and tell Paola if it needs her approval.'},
+    {id: 'sconto', titolo: 'The discount on the phone', consegna: 'Moretto Systems asks for 8% off the 200 Schuko sockets for the site at Via Roma 12, Treviso. Marco said yes. Enter it the right way.'}
+  ]);
+
+  let secondoCaso = false;
+  function decisioneFido() {
+    const attiva = TAI.get('missione_corrente') === 'scheda' && TAI.get('ordine.cliente') === 'C-1042'
+      && !TAI.get('missioni.scheda.fatta');
+    $('decisione-fido').hidden = !attiva;
+    $('domanda-fido').textContent = secondoCaso ? 'And for a new order of €1,500?' : 'How do you handle an order of €2,000?';
+  }
+  function valutaFido(approva) {
+    const importo = secondoCaso ? 1500 : 2000;
+    const c = cliente();
+    const corretto = approva === (c.esposizione + importo > c.fido);
+    TAI.evento('decisione_fido', {importo, approva, corretto});
+    if (!corretto) {
+      TAI.spiega('Check the credit left again', 'Compare the amount with the difference between credit limit and balance owed.');
+      return;
+    }
+    if (secondoCaso) return completa('scheda', 'Both decisions are right', 'There is €1,800 of credit left. With €1,500 you can go ahead, with €2,000 you need Paola.');
+    secondoCaso = true;
+    decisioneFido();
+  }
+  $('fido-ordinario').onclick = () => valutaFido(false);
+  $('fido-approva').onclick = () => valutaFido(true);
+
+  let pezziParziali = 0;
+  function stato0() {
+    $('segnala-fido').hidden = true;
+    $('avvisa-paola').hidden = true;
+    $('risposta-consegna').textContent = '';
+    TAI.set('ordine', {cliente: null, righe: [], n_righe: 0, urgente: false, consegna: 'domani', evasione: 'completa',
+      imponibile: 0, spese_trasporto: 0, totale: 0, stato: 'nuovo', cantiere: '', note: '', ultimo_rifiuto: ''});
+  }
+  stato0();
+
+  function avviso(testo, tono) {
+    $('avviso').innerHTML = testo ? `<div class="tai-avviso ${tono || 'warn'}">${TAI.esc(testo)}</div>` : '';
+  }
+  function rifiuta(codice, testo) {
+    TAI.set('ordine.ultimo_rifiuto', codice);
+    TAI.evento('rifiuto', {codice});
+    avviso(testo, 'bad');
+  }
+  function cliente() { const c = TAI.get('ordine.cliente'); return c ? CLIENTI[c] : null; }
+  function oraEsercizio() {
+    const d = TAI.ora();
+    if (!TAI.param('ora')) d.setHours(10, 40);
+    return d;
+  }
+  function oraDecimale() { const d = oraEsercizio(); return d.getHours() + d.getMinutes() / 60; }
+
+  function disegnaMissioni() {
+    decisioneFido();
+    const cur = TAI.get('missione_corrente');
+    $('missioni').innerHTML = MISSIONI.map(m => `<li data-testid="missione-${m.id}" class="${TAI.get('missioni.' + m.id + '.fatta') ? 'fatta' : ''} ${m.id === cur ? 'corrente' : ''}" data-m="${m.id}" style="cursor:pointer">${TAI.get('missioni.' + m.id + '.fatta') ? '✓ ' : ''}<b>${TAI.esc(m.titolo)}</b></li>`).join('');
+    const m = MISSIONI.find(x => x.id === cur);
+    $('missione-consegna').textContent = m ? m.consegna : 'All the missions are done. Well done: now you can enter an order correctly in GX.';
+    $('missioni').querySelectorAll('li').forEach(li => li.onclick = () => { TAI.set('missione_corrente', li.dataset.m); disegnaMissioni(); });
+  }
+  function completa(id, titolo, testo) {
+    if (TAI.get('missione_corrente') !== id || TAI.get('missioni.' + id + '.fatta')) return;
+    TAI.completa(id);
+    TAI.spiega(titolo, testo, 'ok');
+    const prossima = MISSIONI.find(m => !TAI.get('missioni.' + m.id + '.fatta'));
+    TAI.set('missione_corrente', prossima ? prossima.id : null);
+    disegnaMissioni();
+  }
+
+  function ricalcola() {
+    const c = cliente();
+    const o = TAI.get('ordine');
+    let imp = 0;
+    o.righe.forEach(r => { imp += r.qta * r.prezzo * (1 - r.sconto / 100); });
+    imp = Math.round(imp * 100) / 100;
+    const spese = imp > 0 && imp < 150 && c && c.listino !== 'L1' ? 12 : 0;
+    TAI.set('ordine.imponibile', imp);
+    TAI.set('ordine.spese_trasporto', spese);
+    TAI.set('ordine.totale', Math.round((imp + spese) * 100) / 100);
+    TAI.set('ordine.n_righe', o.righe.length);
+    TAI.set('ordine.consegna', TAI.get('ordine.urgente') && oraDecimale() < 11 ? 'oggi' : 'domani');
+    $('imponibile').textContent = euro(imp);
+    $('spese-trasporto').textContent = euro(spese);
+    $('totale').textContent = euro(imp + spese);
+    $('data-consegna').textContent = TAI.get('ordine.consegna') === 'oggi' ? 'today' : 'next working day';
+    $('righe').innerHTML = o.righe.map(r => `<tr><td>${TAI.esc(r.codice)} · ${TAI.esc(ARTICOLI[r.codice].nome)}</td><td class="n">${r.qta}</td><td class="n">${euro(r.prezzo)}</td><td class="n">${r.sconto ? r.sconto + '%' : '—'}</td><td class="n">${euro(r.qta * r.prezzo * (1 - r.sconto / 100))}</td></tr>`).join('');
+    const ev = TAI.get('ordine.evasione');
+    $('scelta-disponibilita').hidden = ev !== 'da_scegliere';
+  }
+
+  function mostraCliente() {
+    const c = cliente();
+    decisioneFido();
+    $('cliente-stato').textContent = c ? c.stato : '—';
+    $('cliente-stato').className = 'val ' + (c ? 'stato-' + c.stato : '');
+    $('cliente-tipo').textContent = c ? c.tipo : '—';
+    $('cliente-listino').textContent = c ? c.listino : '—';
+    $('fido').textContent = c ? euro(c.fido) : '—';
+    $('esposizione').textContent = c ? euro(c.esposizione) : '—';
+    $('fido-residuo').textContent = c ? euro(c.fido - c.esposizione) : '—';
+  }
+  function mostraArticolo() {
+    const a = ARTICOLI[$('articolo-scegli').value];
+    $('giacenza').textContent = a ? a.giacenza : '—';
+    $('impegnato').textContent = a ? a.impegnato : '—';
+    $('disponibile').textContent = a ? a.disponibile : '—';
+    $('in-arrivo').textContent = a && a.arrivo ? a.arrivo : '—';
+  }
+
+  function aggiungiRiga() {
+    const c = cliente();
+    const codice = $('articolo-scegli').value;
+    const art = ARTICOLI[codice];
+    const qta = parseInt($('quantita').value, 10);
+    const sconto = parseFloat(String($('sconto').value || '0').replace(',', '.')) || 0;
+    const autorizzato = $('sconto-autorizzato').value.trim();
+    if (!c) return rifiuta('nessun_cliente', 'Choose the customer first: the price depends on their price list.');
+    if (!art || !(qta > 0)) return rifiuta('riga_incompleta', 'Choose an item and a quantity.');
+    if (sconto > 15) return rifiuta('sconto_oltre_limite', 'GX does not accept line discounts above 15%.');
+    if (sconto > 5 && !/^marco(?: bellin)?$/i.test(autorizzato)) return rifiuta('sconto_non_autorizzato', 'Discount above 5%: it needs the name of the person who authorised it (Marco Bellin).');
+    const o = TAI.get('ordine');
+    o.righe.push({codice, qta, prezzo: art.prezzi[c.listino], sconto, autorizzato});
+    TAI.set('ordine.righe', o.righe);
+    TAI.set('ordine.ultimo_rifiuto', '');
+    avviso('');
+    TAI.evento('riga_aggiunta', {codice, qta});
+    const dispo = art.disponibile; /*AVAILABILITY-CHECK*/
+    if (qta > dispo) {
+      TAI.set('ordine.evasione', 'da_scegliere');
+      $('scelta-testo').textContent = `${art.disponibile} available out of ${qta} requested${art.arrivo ? ', next arrival expected on ' + art.arrivo : ''}.`;
+      TAI.evento('disponibilita_insufficiente', {codice, qta, disponibile: art.disponibile});
+    }
+    ricalcola();
+  }
+
+  function scegli(tipo) {
+    TAI.set('ordine.evasione', tipo);
+    TAI.evento('evasione_scelta', {tipo});
+    ricalcola();
+  }
+
+  function righeEsatte(righe, attese) {
+    return righe.length === attese.length && attese.every(([codice, qta, sconto]) =>
+      righe.some(r => r.codice === codice && r.qta === qta && r.sconto === sconto));
+  }
+  function indirizzo(testo) {
+    return testo.toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+  function bozzaBloccata() {
+    const o = TAI.get('ordine');
+    return o.cliente === 'C-3021' && righeEsatte(o.righe, [['PR-SCH-10', 50, 0]]);
+  }
+  function conferma() {
+    const c = cliente();
+    const o = TAI.get('ordine');
+    TAI.set('ordine.cantiere', $('cantiere').value.trim());
+    TAI.set('ordine.note', $('note').value.trim());
+    if (!c) return rifiuta('nessun_cliente', 'Choose the customer.');
+    if (!o.righe.length) return rifiuta('nessuna_riga', 'The order has no lines.');
+    if (c.stato === 'Blocked') {
+      rifiuta('cliente_bloccato', 'Customer blocked: GX does not confirm. You can only save a draft and tell Paola Zanon.');
+      TAI.spiega('This customer is blocked', 'There are usually overdue invoices. Do not argue with the customer: save the draft, tell Paola and say that we will call back as soon as possible.');
+      return;
+    }
+    if (c.tipo === 'Installer' && !TAI.get('ordine.cantiere')) return rifiuta('cantiere_mancante', 'For an installer the site reference is mandatory: ask the customer.');
+    if (TAI.get('ordine.evasione') === 'da_scegliere') return rifiuta('disponibilita_da_scegliere', 'One line is above the available quantity: choose partial delivery or wait for arrival, after asking the customer.');
+    ricalcola();
+    const sopra = c.esposizione + TAI.get('ordine.totale') > c.fido;
+    TAI.set('ordine.stato', sopra ? 'da_approvare' : 'confermato');
+    TAI.set('ordine.ultimo_rifiuto', '');
+    TAI.evento('ordine_confermato', {stato: TAI.get('ordine.stato')});
+    avviso(sopra ? 'Balance owed plus order goes over the credit limit: the order is To be approved and leaves once Paola approves it.' : '', 'warn');
+    $('esito').innerHTML = `<div class="tai-avviso ok">Order ${sopra ? '<b>to be approved</b>' : '<b>confirmed</b>'} · delivery ${TAI.get('ordine.consegna') === 'oggi' ? 'today' : 'on the next working day'}${{parziale: ' · partial delivery', attendi: ' · waiting for the arrival'}[TAI.get('ordine.evasione')] || ''}</div>`;
+
+    // The mistakes GX lets you make: here the simulator explains the real consequence.
+    if (/urgent/i.test(TAI.get('ordine.note')) && !TAI.get('ordine.urgente')) {
+      TAI.evento('nota_urgente_ignorata', {});
+      TAI.spiega('The warehouse does not read the notes', 'You wrote URGENT in the notes but the box is empty. The warehouse only looks at the box: this order leaves tomorrow and Furlan’s crew is left on site without sockets.');
+      return;
+    }
+    if (TAI.get('missione_corrente') === 'intero' && o.cliente === 'C-2210' &&
+        o.righe.length === 1 && o.righe[0].codice === 'PR-SCH-10' && o.righe[0].sconto === 0) {
+      const qta = o.righe[0].qta;
+      if (qta === 30 && sopra) {
+        $('segnala-fido').hidden = false;
+      } else if (qta < 30 && !o.parzialeRegistrato) {
+        TAI.set('ordine.parzialeRegistrato', true);
+        pezziParziali += qta;
+        if (pezziParziali >= 30) {
+          TAI.evento('richiesta_spezzata');
+          TAI.spiega('The two orders are part of the same request', 'By separating them you avoided the credit check. Start again from New order and enter all 30 sockets together.');
+          pezziParziali = 0;
+        }
+      }
+    }
+    if (o.cliente === 'C-1107' && indirizzo(o.cantiere) === 'viaroma12treviso' &&
+        righeEsatte(o.righe, [['CV-FG16-2.5', 100, 0], ['TB-COR-25', 2, 0]]))
+      completa('semplice', 'Right order', 'Quantity and site match the request.');
+    if (o.cliente === 'C-1107' && righeEsatte(o.righe, [['INT-MT-16', 30, 0]]) && indirizzo(o.cantiere) === 'viaroma12treviso' &&
+        o.preferenza === 'parziale' && o.evasione === o.preferenza)
+      completa('nonbasta', 'Delivery agreed', 'You agreed with the customer to ship the 20 available pieces straight away.');
+    if (o.cliente === 'C-1042' && righeEsatte(o.righe, [['PR-SCH-10', 20, 0]]) &&
+        o.urgente && o.consegna === 'oggi' && indirizzo(o.cantiere) === 'viapiave3mestre')
+      completa('urgente', 'It leaves today', 'The warehouse sees the Urgent box and the right site.');
+    if (o.cliente === 'C-1107' && indirizzo(o.cantiere) === 'viaroma12treviso' && righeEsatte(o.righe, [['PR-SCH-10', 200, 8]]))
+      completa('sconto', 'Discount authorised', 'The 200 sockets have the line discount agreed with Marco.');
+  }
+
+  function salvaBozza() {
+    TAI.set('ordine.cantiere', $('cantiere').value.trim());
+    TAI.set('ordine.note', $('note').value.trim());
+    TAI.set('ordine.stato', 'bozza');
+    TAI.evento('bozza_salvata', {});
+    $('esito').innerHTML = '<div class="tai-avviso ok">Draft saved.</div>';
+    $('avvisa-paola').hidden = !bozzaBloccata();
+  }
+
+  function nuovoOrdine() {
+    stato0();
+    ['cliente-scegli', 'articolo-scegli', 'quantita', 'sconto-autorizzato', 'cantiere', 'note'].forEach(id => { $(id).value = ''; });
+    $('sconto').value = '0';
+    $('urgente').checked = false;
+    $('esito').innerHTML = '';
+    avviso('');
+    mostraCliente(); mostraArticolo(); ricalcola();
+  }
+
+  // Fills the drop-downs and connects the controls.
+  $('cliente-scegli').insertAdjacentHTML('beforeend', Object.entries(CLIENTI).map(([k, c]) => `<option value="${k}">${k} · ${TAI.esc(c.nome)}</option>`).join(''));
+  $('articolo-scegli').insertAdjacentHTML('beforeend', Object.entries(ARTICOLI).map(([k, a]) => `<option value="${k}">${k} · ${TAI.esc(a.nome)}</option>`).join(''));
+  $('cliente-scegli').onchange = e => {
+    TAI.set('ordine.cliente', e.target.value || null);
+    TAI.evento('cliente_scelto', {codice: e.target.value});
+    mostraCliente(); ricalcola();
+    $('segnala-fido').hidden = true;
+    $('avvisa-paola').hidden = true;
+    TAI.set('ordine.preferenza', null);
+    $('risposta-consegna').textContent = '';
+  };
+  $('segnala-fido').onclick = () => {
+    const o = TAI.get('ordine');
+    if (o.cliente === 'C-2210' && o.stato === 'da_approvare' && righeEsatte(o.righe, [['PR-SCH-10', 30, 0]])) {
+      completa('intero', 'Whole order reported to Paola', 'The credit check covers the whole request.');
+      $('segnala-fido').hidden = true;
+    }
+  };
+  $('avvisa-paola').onclick = () => {
+    if (bozzaBloccata() && TAI.get('ordine.stato') === 'bozza') {
+      TAI.evento('paola_avvisata');
+      completa('bloccato', 'Paola has been told', 'The draft is ready for the customer to be checked.');
+      $('avvisa-paola').hidden = true;
+    }
+  };
+  $('chiedi-consegna').onclick = () => {
+    TAI.set('ordine.preferenza', 'parziale');
+    $('risposta-consegna').textContent = '“Send me the available pieces now and the rest as soon as it arrives.”';
+  };
+  $('articolo-scegli').onchange = mostraArticolo;
+  $('aggiungi-riga').onclick = aggiungiRiga;
+  $('scelta-parziale').onclick = () => scegli('parziale');
+  $('scelta-attendi').onclick = () => scegli('attendi');
+  $('urgente').onchange = e => { TAI.set('ordine.urgente', e.target.checked); ricalcola(); };
+  $('conferma').onclick = conferma;
+  $('salva-bozza').onclick = salvaBozza;
+  $('nuovo-ordine').onclick = nuovoOrdine;
+  const d = oraEsercizio();
+  $('ora').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  disegnaMissioni(); mostraCliente(); mostraArticolo(); ricalcola();
+})();
+</script>
+</body>
+</html>
